@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17352b"><title>RegalaMatch 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#17352b;--g2:#254c3d;--cream:#f7f4ed;--paper:#fffdf8;--gold:#c89b55;--ink:#1f2a24;--muted:#788078;--line:#e8e4da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+header{height:70px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;background:var(--g);color:white}
+.brand{font-weight:700;font-size:19px}.brand b{color:#dfbd83;font-weight:400}.tag{font-size:10px;letter-spacing:2px;color:#c6d0c8}
+main{max-width:1050px;margin:auto;padding:24px}.hero{background:var(--g);color:white;border-radius:7px;padding:48px 6%;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.hero h1{font:700 clamp(42px,6vw,64px)/1.05 "Playfair Display",serif;margin:12px 0}.hero h1 em{color:#dfbd83}.hero p{max-width:410px;color:#d1dbd3;line-height:1.7;font-size:14px}.decor{font-size:100px;filter:drop-shadow(0 12px 12px #0004)}
+section{padding:38px 0}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px}.heading h2{font:700 32px "Playfair Display",serif;margin:5px 0 18px}.count{font-size:12px;color:var(--muted)}
+.banner,.join,.formbox,.person,.gift{background:var(--paper);border:1px solid var(--line);border-radius:5px}.banner{padding:15px 18px;margin-top:22px;background:#fff9eb;border-color:#eadbbd;font-size:12px}.banner strong{display:block}.banner p{margin:5px 0;color:var(--muted)}
+.join{padding:20px;display:flex;justify-content:space-between;align-items:center;gap:20px}.join h3,.formbox h3{font:600 18px "Playfair Display",serif;margin:0 0 5px}.join p,.formbox .sub{font-size:12px;color:var(--muted);margin:0}
+form.inline{display:flex;gap:8px;min-width:48%}input,textarea{width:100%;padding:12px;border:1px solid #deded5;border-radius:3px;background:white;font:inherit;font-size:12px;color:var(--ink)}input:focus,textarea:focus{outline:2px solid #8b9b8844;border-color:#8b9b88}
+button{border:0;border-radius:3px;padding:12px 16px;font:600 12px "DM Sans";cursor:pointer}.dark{background:var(--g);color:white}.dark:hover{background:var(--g2)}.light{background:#eeeae0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.person{padding:15px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink)}.person:hover{border-color:#b9a47e}.avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#e8e2d3;color:var(--g);font:700 16px "Playfair Display"}.person strong{font-size:13px}.person small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.empty{grid-column:1/-1;text-align:center;padding:28px;border:1px dashed var(--line);color:var(--muted);font-size:13px}
+#list{border-top:1px solid var(--line)}.formbox{padding:22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.formgrid label{font-size:11px;font-weight:700;color:#566057}.formgrid input,.formgrid textarea{display:block;margin-top:7px}.full{grid-column:1/-1}.hint{font-size:10px;color:var(--muted);font-weight:400}.actions{display:flex;gap:8px;margin-top:18px}.gift{overflow:hidden}.gift img,.placeholder{height:175px;width:100%;object-fit:cover;display:grid;place-items:center;background:#eee9dd;font-size:40px}.giftbody{padding:14px}.giftbody h4{margin:0 0 8px;font-size:14px}.giftbody p{font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap}.giftbody a{font-size:11px;color:#416b56;font-weight:700;overflow-wrap:anywhere}.giftactions{display:flex;gap:15px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.giftactions button{padding:0;background:none;color:#657268}.giftactions .del{color:#a15b50}
+#notice{min-height:22px;color:#416b56;font-size:12px;padding:7px 0}footer{background:var(--g);color:#d2d9d2;padding:24px 6vw;display:flex;justify-content:space-between;font-size:11px}
+@media(max-width:700px){main{padding:15px}.hero{padding:32px 25px}.decor{font-size:60px}.join{align-items:stretch;flex-direction:column}form.inline{min-width:0}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.heading{align-items:start;flex-direction:column;gap:0}footer{gap:8px;flex-direction:column}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}form.inline{flex-direction:column}.tag{font-size:8px}}
+</style></head>
+<body>
+<header><div class="brand">Regala<b>Match</b> 🎁</div><span class="tag">INTERCAMBIO DE REGALOS</span></header>
+<main>
+<div class="hero"><div><div class="eyebrow">🎄 UN REGALO CON MÁS INTENCIÓN</div><h1>Ideas que hacen<br><em>sonreír.</em></h1><p>Comparte lo que te gustaría recibir y descubre las ideas de los demás. ¡Que empiece la magia!</p></div><div class="decor">🎁</div></div>
+<div class="banner" id="setup"><strong>Conexión pendiente</strong><p>Configura Supabase siguiendo el README para compartir listas y fotos entre todos.</p></div>
+<section id="people"><div class="heading"><div><div class="eyebrow">EL GRUPO</div><h2>Listas de deseos</h2></div><span class="count" id="count">0 / 10 participantes</span></div>
+<div class="join"><div><h3>¿Eres parte del intercambio?</h3><p>Escribe tu nombre para crear tu lista o abrir la que ya registraste.</p></div><form class="inline" id="join"><input id="name" maxlength="60" placeholder="Escribe tu nombre" required><button class="dark">Entrar a mi lista</button></form></div>
+<div id="notice" role="status"></div><div class="grid" id="peoplegrid"><div class="empty">Conecta Supabase para empezar a registrar nombres.</div></div></section>
+<section id="list" hidden><div class="heading"><div><div class="eyebrow">LISTA DE DESEOS</div><h2 id="listtitle">Lista</h2></div><button class="light" id="close">Cerrar ×</button></div>
+<div class="formbox"><h3 id="formtitle">Añadir un regalo</h3><p class="sub">Puedes incluir una foto, un enlace y detalles de lo que te gustaría recibir.</p>
+<form id="giftform"><input type="hidden" id="giftid"><div class="formgrid">
+<label>Nombre del regalo<input id="title" maxlength="120" placeholder="Ej. Audífonos inalámbricos" required></label>
+<label>Enlace de compra <span class="hint">(opcional)</span><input id="url" type="url" placeholder="https://tienda.com/producto"></label>
+<label class="full">Detalles y preferencias<textarea id="description" rows="3" maxlength="500" placeholder="Color, talla, marca, modelo…"></textarea></label>
+<label class="full">Fotografía <span class="hint">(JPG, PNG o WebP; máximo 5 MB)</span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+</div><div class="actions"><button class="dark" id="save">Guardar regalo</button><button class="light" id="cancel" type="button" hidden>Cancelar</button></div></form></div>
+<div class="heading" style="margin-top:25px"><h2 style="font-size:22px">Regalos de esta lista</h2><span class="count" id="giftcount"></span></div><div class="grid" id="giftgrid"></div></section>
+</main><footer><strong>RegalaMatch 🎁</strong><span>Hecho para compartir la alegría de regalar.</span></footer>
+<script src="app.js"></script></body></html>
